@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pentru Lavinia ♡</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial) & Inter (curat, minimalist) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- QRCode.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdf3f6 0%, #fcf0f4 50%, #f9ebf0 100%);
+      --card-white: #ffffff;
+      --card-border: rgba(196, 85, 118, 0.08);
+      --card-shadow: 0 20px 60px rgba(138, 58, 86, 0.06);
+      --text-burgundy: #7a334b;
+      --text-body: #3b2a30;
+      --text-kicker: #c4768d;
+      --text-hint: #9b888f;
+      --btn-rose: #c65375;
+      --btn-rose-hover: #b44365;
+      --btn-secondary-bg: #f8e7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-body);
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Eticheta superioară spațiată */
+    .kicker-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-kicker);
+    }
+
+    /* Tranziție calmă și elegantă între capitole */
+    .stage-section {
+      display: none;
+      animation: calmFade 0.35s ease forwards;
+    }
+
+    .stage-section.active {
+      display: block;
+    }
+
+    @keyframes calmFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cardul alb central rotunjit cu umbră difuză roz-burgundy */
+    .minimal-card {
+      background-color: var(--card-white);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Butoane principale tip pastilă rose-berry */
+    .btn-primary {
+      background-color: var(--btn-rose);
+      color: #ffffff;
+      border-radius: 999px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(198, 83, 117, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-rose-hover);
+      box-shadow: 0 8px 22px rgba(180, 67, 101, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Butoane secundare tip pastilă roz deschis */
+    .btn-secondary {
+      background-color: var(--btn-secondary-bg);
+      color: var(--text-burgundy);
+      border: 1px solid rgba(196, 85, 118, 0.14);
+      border-radius: 999px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f3dce4;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* Input rotunjit cu border fin roz pal */
+    .secret-input {
+      border-radius: 14px;
+      border: 1px solid rgba(196, 85, 118, 0.22);
+      background-color: #fffcfd;
+      color: var(--text-body);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .secret-input::placeholder {
+      color: #a9959c;
+    }
+
+    .secret-input:focus {
+      outline: none;
+      border-color: var(--btn-rose);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(198, 83, 117, 0.1);
+    }
+
+    /* ==================== PLICUL & ȘTAMPILA DE CEARĂ ==================== */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      height: 184px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #fae9ef;
+      border: 1px solid rgba(196, 85, 118, 0.18);
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 10;
+      box-shadow: 0 10px 25px rgba(138, 58, 86, 0.06);
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-top: 92px solid transparent;
+      border-bottom: 92px solid transparent;
+      border-left: 145px solid #f5dce5;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: 92px solid transparent;
+      border-bottom: 92px solid transparent;
+      border-right: 145px solid #f2d4df;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 145px solid transparent;
+      border-right: 145px solid transparent;
+      border-bottom: 104px solid #eecbd8;
+      z-index: 13;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 145px solid transparent;
+      border-right: 145px solid transparent;
+      border-top: 108px solid #e7bccb;
+      transform-origin: top center;
+      transition: transform 0.6s ease, z-index 0.25s;
+      z-index: 15;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 5;
+    }
+
+    .seal-target-zone {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--btn-rose);
+      background-color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .seal-target-zone.highlight {
+      background-color: #f8e7ed;
+      border-style: solid;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* Sigiliul roșu-vișiniu din ceară */
+    .wax-seal-applied {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b5324a 0%, #8e1f33 75%, #731627 100%);
+      border: 3px solid #751829;
+      box-shadow: 0 5px 14px rgba(115, 22, 39, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fdf6f8;
+      z-index: 25;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .wax-seal-applied.stamped {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    .draggable-stamp {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      z-index: 40;
+      position: relative;
+    }
+
+    .draggable-stamp:active {
+      cursor: grabbing;
+    }
+
+    /* ==================== REBUS MINIMALIST ==================== */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      user-select: none;
+    }
+
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: clamp(0.68rem, 2.7vw, 0.88rem);
+      background-color: #ffffff;
+      color: var(--text-body);
+      border-radius: 7px;
+      border: 1px solid rgba(196, 85, 118, 0.14);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .grid-cell.found {
+      background-color: var(--btn-rose);
+      color: #ffffff;
+      border-color: var(--btn-rose);
+      font-weight: 600;
+    }
+
+    /* ==================== PAHARE ROZ PASTELAT & HELLO KITTY ==================== */
+    .cups-arena {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 268px;
+      margin: 0 auto;
+      background-color: #fdf8fa;
+      border: 1px solid rgba(196, 85, 118, 0.12);
+      border-radius: 20px;
+    }
+
+    .cup-slot {
+      position: absolute;
+      bottom: 14px;
+      width: 17.5%;
+      max-width: 74px;
+      height: 218px;
+      transition: left 0.45s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Pahar cilindric roz pastelat opac */
+    .pastel-cup {
+      position: relative;
+      width: 100%;
+      height: 104px;
+      background: linear-gradient(180deg, #fce5ed 0%, #f5c6d6 68%, #eaa6bc 100%);
+      border-radius: 6px 6px 26px 26px;
+      border-left: 1.5px solid #e3a2b7;
+      border-right: 1.5px solid #e3a2b7;
+      border-bottom: 4px solid #da91a9;
+      box-shadow: 0 6px 14px rgba(198, 83, 117, 0.12);
+      z-index: 20;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 4px 8px 4px;
+    }
+
+    .pastel-cup::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -3px;
+      right: -3px;
+      height: 13px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fef5f8 0%, #f8dde6 100%);
+      border: 1.5px solid #e3a2b7;
+      box-sizing: border-box;
+    }
+
+    .pastel-cup.lifted {
+      transform: translateY(-135px);
+    }
+
+    .cup-q-mark {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-burgundy);
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .cup-label-text {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--text-burgundy);
+      letter-spacing: 0.01em;
+    }
+
+    /* Pisicuța Hello Kitty complet ascunsă când paharele coboară */
+    .hello-kitty-container {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 76px;
+      z-index: 1;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      pointer-events: none;
+    }
+
+    .hello-kitty-container.revealed {
+      opacity: 1;
+      visibility: visible;
+      z-index: 50;
+    }
+
+    .rose-gift-reveal {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translate(-6px, 4px);
+    }
+
+    .rose-gift-reveal.shown {
+      opacity: 1 !important;
+      transform: translate(0, 0);
+    }
+
+    .kitty-speech-bubble {
+      position: absolute;
+      top: -48px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      border: 1.5px solid #da91a9;
+      color: var(--text-burgundy);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(122, 51, 75, 0.14);
+      z-index: 60;
+    }
+
+    .kitty-speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    /* Rame foto minimaliste */
+    .photo-frame {
+      background-color: #ffffff;
+      padding: 8px 8px 12px 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(196, 85, 118, 0.14);
+      box-shadow: 0 6px 18px rgba(138, 58, 86, 0.04);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center">
+
+  <!-- Container Principal Centrat -->
+  <main class="w-full max-w-lg mx-auto px-4 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 0: ECRANUL DE ÎNCEPUT (PAROLA SECRETĂ)                          -->
+    <!-- ===================================================================== -->
+    <section id="stage-0" class="stage-section active">
+      <div class="minimal-card px-6 py-10 sm:px-12 sm:py-14 text-center">
+        <p class="kicker-label mb-3">
+          UN MIC UNIVERS, DOAR PENTRU TINE
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-semibold text-[#7a334b] mb-4 leading-tight">
+          Hei, Lavinia ♡
+        </h1>
+        <p class="font-editorial text-base sm:text-lg text-[#3b2a30] max-w-sm mx-auto mb-7 leading-relaxed">
+          Am pregătit o mică aventură. Ca să intri, trebuie să știi cuvântul secret.
+        </p>
+
+        <div class="max-w-xs mx-auto space-y-3.5">
+          <input
+            type="text"
+            id="secret-code-input"
+            placeholder="Scrie parola secretă..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            class="secret-input w-full px-4 py-3 text-center text-sm font-medium"
+          />
+
+          <div id="secret-hint-box" class="hidden rounded-2xl p-3 text-xs bg-[#f8e7ed] border border-[#e9ccd6] text-[#7a334b] leading-relaxed">
+          </div>
+
+          <div>
+            <button
+              id="unlock-btn"
+              class="btn-primary px-8 py-3 text-sm"
+            >
+              Deschide aventura
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 1: CAPITOLUL 01 · ÎNCEPUTUL                                     -->
+    <!-- ===================================================================== -->
+    <section id="stage-1" class="stage-section">
+      <div class="minimal-card px-6 py-10 sm:px-11 sm:py-12 text-center">
+        <p class="kicker-label mb-3">
+          CAPITOLUL 01
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b] mb-5 leading-tight">
+          Începutul
+        </h2>
+        <div class="space-y-4 font-editorial text-base sm:text-[17px] text-[#3b2a30] max-w-md mx-auto leading-relaxed mb-7">
+          <p>
+            Uneori, oamenii apar în viața noastră fix când nu te aștepți, deși îți dorești acest lucru. Sper să îți placă ce am încercat să fac aici pentru tine și sper că îți ajunge la așteptări.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-7">
+          <span class="px-3.5 py-1.5 rounded-full text-xs bg-[#f8e7ed] text-[#7a334b]">29 de zile</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs bg-[#f8e7ed] text-[#7a334b]">41.760 de minute</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs bg-[#f8e7ed] text-[#7a334b]">2.505.600 secunde</span>
+        </div>
+
+        <button
+          onclick="goToStage(2)"
+          class="btn-primary px-8 py-3 text-sm"
+        >
+          Începem aventura →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 2: CAPITOLUL 02 · SCRISOAREA (PLICUL CU ȘTAMPILA)               -->
+    <!-- ===================================================================== -->
+    <section id="stage-2" class="stage-section">
+      <div class="minimal-card px-6 py-9 sm:px-10 sm:py-11 text-center">
+        <p class="kicker-label mb-2">
+          CAPITOLUL 02
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b] mb-3">
+          Scrisoarea
+        </h2>
+        <p id="envelope-instruction" class="font-editorial text-base text-[#3b2a30] max-w-sm mx-auto mb-7 leading-relaxed">
+          Lângă plic se află o ștampilă. Trage ștampila peste plic sau apasă butonul de mai jos pentru a lăsa sigiliul de ceară.
+        </p>
+
+        <!-- Zona Plicului + Ștampila alături -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mb-6">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-body">
+              <div class="envelope-pocket-left"></div>
+              <div class="envelope-pocket-right"></div>
+              <div class="envelope-pocket-bottom"></div>
+            </div>
+
+            <div class="envelope-flap" id="envelope-flap"></div>
+
+            <div class="seal-target-zone" id="seal-target-zone">
+              <span class="text-[10px] font-medium text-[#7a334b] leading-tight px-1">
+                Așază aici
+              </span>
+            </div>
+
+            <!-- Sigiliul roșu-vișiniu din ceară -->
+            <div class="wax-seal-applied" id="wax-seal-applied">
+              <span class="font-editorial italic text-xs leading-tight px-1">
+                Te iubesc,<br>Lavinia!
+              </span>
+            </div>
+          </div>
+
+          <!-- Ștampila de tras -->
+          <div id="stamp-dock" class="flex flex-col items-center justify-center px-4 py-4 rounded-2xl border border-dashed border-[#e3b8c6] bg-[#fdf7f9]">
+            <div id="draggable-stamp" class="draggable-stamp inline-flex flex-col items-center">
+              <div class="w-7 h-9 rounded-t-full bg-[#5a2838]"></div>
+              <div class="w-4 h-2 bg-[#d8b4c0]"></div>
+              <div class="w-16 h-5 rounded-full bg-[#c65375] flex items-center justify-center shadow-sm">
+                <span class="text-[9px] font-medium uppercase tracking-wider text-white">Ceară</span>
+              </div>
+            </div>
+            <span class="text-[10px] uppercase tracking-wider text-[#9b888f] mt-2.5">
+              Ștampilă
+            </span>
+          </div>
+        </div>
+
+        <!-- Buton alternativ rapid pentru telefon/accesibilitate -->
+        <div id="stamp-quick-btn-wrap" class="mb-4">
+          <button
+            id="apply-stamp-btn"
+            class="btn-secondary px-6 py-2.5 text-xs sm:text-sm"
+          >
+            Aplică ștampila
+          </button>
+        </div>
+
+        <!-- Mesajul din interiorul plicului -->
+        <div id="envelope-letter-card" class="hidden mt-5 bg-[#fdf8fa] border border-[#f0dce3] rounded-2xl p-6 text-left">
+          <p class="font-editorial text-xl font-semibold text-[#7a334b] mb-2">
+            Un gând pentru tine, Lavinia ♡
+          </p>
+          <p class="font-editorial text-base text-[#3b2a30] leading-relaxed mb-5">
+            Nu se compara cu o scrisoare scrisa de mana (la un moment dat voi face si asta) dar m-am gandit ca si asa poate avea ceva special atat timp cat o scriu eu pentru tine. Sper sa iti placa tot am incercat sa fac aici. Pay attention my girlllllllllllllllllllll ♡
+          </p>
+          <div class="text-center">
+            <button
+              onclick="goToStage(3)"
+              class="btn-primary px-8 py-3 text-sm"
+            >
+              Continuă →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 3: CAPITOLUL 03 · GĂSEȘTE CUVINTELE (REBUSUL)                   -->
+    <!-- ===================================================================== -->
+    <section id="stage-3" class="stage-section">
+      <div class="minimal-card px-5 py-8 sm:px-9 sm:py-10">
+        <div class="text-center mb-5">
+          <p class="kicker-label mb-2">
+            CAPITOLUL 03
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b]">
+            Găsește cuvintele
+          </h2>
+          <p class="font-editorial text-base text-[#3b2a30] mt-1.5">
+            Privește printre litere, scrie cuvântul descoperit și apasă pe verificare.
+          </p>
+        </div>
+
+        <!-- Tabelul cu litere (12x12) -->
+        <div class="bg-[#fdf8fa] p-2.5 rounded-2xl border border-[#f0dce3] mb-5">
+          <div id="word-search-grid" class="word-grid"></div>
+        </div>
+
+        <!-- Lista cuvintelor de descoperit -->
+        <div class="mb-5">
+          <div class="flex justify-between items-center text-xs text-[#9b888f] mb-2.5 px-1">
+            <span>Cuvinte descoperite</span>
+            <span id="words-counter" class="font-semibold text-[#7a334b]">0 / 6</span>
+          </div>
+          <div id="words-badges" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          </div>
+        </div>
+
+        <!-- Câmp introducere cuvânt -->
+        <div id="rebus-input-area" class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="rebus-guess-input"
+              placeholder="Scrie cuvântul găsit..."
+              autocomplete="off"
+              class="secret-input flex-1 px-4 py-3 text-sm text-center sm:text-left"
+            />
+            <button
+              id="rebus-check-btn"
+              class="btn-primary px-6 py-3 text-sm shrink-0"
+            >
+              Verifică cuvântul
+            </button>
+          </div>
+          <p id="rebus-feedback" class="text-center text-xs min-h-[18px] text-[#7a334b]"></p>
+        </div>
+
+        <div class="text-center">
+          <button
+            id="rebus-next-btn"
+            onclick="goToStage(4)"
+            class="hidden btn-primary mt-3 px-8 py-3 text-sm"
+          >
+            Continuă →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 4: CAPITOLUL 04 · CAUT-O PE HELLO KITTY (5 PAHARE)              -->
+    <!-- ===================================================================== -->
+    <section id="stage-4" class="stage-section">
+      <div class="minimal-card px-5 py-9 sm:px-9 sm:py-11 text-center">
+        <p class="kicker-label mb-2">
+          CAPITOLUL 04
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b] mb-2">
+          Caut-o pe Hello Kitty
+        </h2>
+        <p id="kitty-status-text" class="font-editorial text-base text-[#3b2a30] max-w-md mx-auto mb-6 leading-relaxed">
+          Sub unul dintre paharele roz se ascunde o pisicuță. Urmărește paharele când se amestecă, apoi alege-l pe cel potrivit!
+        </p>
+
+        <!-- Arena cu 5 pahare roz pastelat -->
+        <div class="cups-arena mb-6 overflow-visible" id="cups-arena">
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            id="shuffle-cups-btn"
+            class="btn-secondary px-7 py-3 text-sm"
+          >
+            Amestecă paharele
+          </button>
+
+          <button
+            id="kitty-next-btn"
+            onclick="goToStage(5)"
+            class="hidden btn-primary px-8 py-3 text-sm"
+          >
+            Continuă →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 5: CAPITOLUL 05 · DEDICAȚIE SPECIALĂ (COD QR YOUTUBE)           -->
+    <!-- ===================================================================== -->
+    <section id="stage-5" class="stage-section">
+      <div class="minimal-card px-6 py-9 sm:px-10 sm:py-11 text-center">
+        <p class="kicker-label mb-2">
+          CAPITOLUL 05
+        </p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b] mb-4">
+          Dedicație specială
+        </h2>
+
+        <div class="bg-[#fdf8fa] border border-[#f0dce3] rounded-2xl p-5 mb-6 max-w-md mx-auto">
+          <p class="font-editorial text-base sm:text-lg text-[#3b2a30] leading-relaxed">
+            mi-ai spus sa iti dedic o melodie, dar eu nu stiu lautareasca si ai zis ca e un red flag, dar pot prin acest mod, sper ca iti place
+          </p>
+        </div>
+
+        <!-- Cod QR curat și scanabil -->
+        <div class="inline-block p-4 bg-white rounded-2xl border border-[#eed4dd] shadow-sm mb-4">
+          <div id="qrcode-container" class="flex items-center justify-center"></div>
+        </div>
+
+        <p class="text-xs text-[#9b888f] mb-5">
+          Scanează codul QR cu camera telefonului sau deschide melodia direct mai jos:
+        </p>
+
+        <div class="max-w-xs mx-auto space-y-3">
+          <a
+            href="https://youtu.be/bAOUrsUaU9o?si=MQLf0mrykMJj5-jM"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary block w-full py-2.5 px-5 text-xs sm:text-sm"
+          >
+            Ascultă melodia pe YouTube ↗
+          </a>
+
+          <button
+            onclick="goToStage(6)"
+            class="btn-primary w-full py-3 px-6 text-sm"
+          >
+            Mergi la ultimul capitol →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ETAPA 6: CAPITOLUL 06 · AMINTIRILE NOASTRE (GALERIE & SCRISOARE)      -->
+    <!-- ===================================================================== -->
+    <section id="stage-6" class="stage-section">
+      <div class="minimal-card px-5 py-9 sm:px-9 sm:py-11">
+        <div class="text-center mb-6">
+          <p class="kicker-label mb-2">
+            CAPITOLUL 06
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b]">
+            Amintirile noastre
+          </h2>
+          <p class="text-xs text-[#9b888f] mt-1.5">
+            Apasă pe orice ramă de mai jos pentru a adăuga sau schimba pozele noastre.
+          </p>
+        </div>
+
+        <!-- Galerie Foto Minimalistă 2x2 -->
+        <div class="grid grid-cols-2 gap-3.5 mb-4" id="photo-gallery-grid">
+        </div>
+
+        <div class="text-center mb-7">
+          <label class="btn-secondary inline-block px-5 py-2 text-xs cursor-pointer">
+            Încarcă mai multe poze
+            <input type="file" id="bulk-photo-input" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <!-- Scrisoarea integrală exact cuvânt cu cuvânt -->
+        <div class="bg-[#fdf8fa] border border-[#f0dce3] rounded-2xl p-5 sm:p-7 text-left mb-7">
+          <p class="font-editorial text-base sm:text-[17px] text-[#3b2a30] leading-relaxed whitespace-pre-line">Nu ne cunoaștem de foarte mult timp, dar în aceste 29 de zile 41.720 de minute și 2.505.600 de secunde mi-ai arătat că mai are pot, frfrfr, să fiu fericit și că unele lucruri chiar mai au sens. Începusem să-mi pierd încrederea în aceste lucruri, iar tu mi-ai demonstrat contrariul. Îmi doresc din tot sufletul meu să rămâi cu mine și să creștem, frfrfr, împreună chiar ar fi tare rău să nu ne aducem aminte de lucrurile astea peste 5, 10 sau chiar și mai mult, ar fi chiar foarte frumos (ăsta e unul dintre visele mele). Bineînțeles că vor fi și momente rele, grele, nasoale, însă important e să rămânem unul lângă altul, corect?. Pe zi ce trece, eu personal mă atașez și mai mult de tine, așa sunt eu de fel și sper ca asta să fie un lucru bun. Poate o vezi ca pe o glumă ce au zis-o ăia că „mi-a pus Dumnezeu mâna în cap", dar este foarte adevărat, n-ai idee cât de mult îmi doream așa ceva, martor mi-e Edi. Eu voi fi mereu lângă tine și mereu te voi susține în orice faci. Îmi doresc ca toate visele pe care le am să devină realitate, și nu doar să-ți zic din gură, ci să-ți arăt mai bine, să vezi tu cu ochii tăi. Vreau să-ți spun din nou că te iubesc foarte mult și, repet, mereu iti voi fi alături indiferent de situație, mereu te voi iubi și îți promit că vei avea parte de cea mai frumoasă viață Te iubesc.</p>
+        </div>
+
+        <!-- Încheierea -->
+        <div class="pt-4 border-t border-[#f2e2e8] text-center">
+          <svg class="w-5 h-5 mx-auto text-[#7a334b] mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+          </svg>
+          <p class="font-editorial text-3xl sm:text-4xl font-semibold text-[#7a334b]">
+            Te iubesc, Lavinia!
+          </p>
+          <p class="text-xs text-[#9b888f] mt-1.5 mb-5">
+            Sfârșitul aventurii. Poate doar începutul poveștii.
+          </p>
+          <button
+            id="finish-adventure-btn"
+            class="btn-primary px-8 py-3 text-sm"
+          >
+            Încheie aventura ♡
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BARA DE PROGRES MINIMALISTĂ JOS (PE FUNDAL ALB TRANSLUCID)            -->
+  <!-- ===================================================================== -->
+  <footer id="bottom-progress-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-t border-[#f0dce3] px-4 py-3.5">
+    <div class="max-w-xl mx-auto flex items-center gap-3">
+      <!-- Inimioară contur burgundy în stânga -->
+      <svg id="progress-heart-svg" class="w-4 h-4 shrink-0 text-[#7a334b] transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+      </svg>
+
+      <!-- Pista barei subțiri roz -->
+      <div class="flex-1 h-2 bg-[#f7e6ec] rounded-full overflow-hidden">
+        <div
+          id="progress-fill"
+          class="h-full rounded-full bg-[#c65375] transition-all duration-500 ease-out"
+          style="width: 0%;"
+        ></div>
+      </div>
+
+      <!-- Procentajul în dreapta -->
+      <span id="progress-text" class="text-xs text-[#9b888f] font-medium w-9 text-right">0%</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL ÎNTREBĂRI SURPRIZĂ RARE CU ACEEAȘI TEMATICĂ                     -->
+  <!-- ===================================================================== -->
+  <div id="random-question-modal" class="hidden fixed inset-0 z-50 bg-[#3b2a30]/25 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-sm w-full px-6 py-8 sm:px-8 sm:py-9 text-center border border-[#f0dce3] shadow-[0_20px_60px_rgba(138,58,86,0.12)]">
+      <p class="kicker-label mb-2">
+        O ÎNTREBARE DE LA MINE
+      </p>
+      <h3 id="random-question-text" class="font-editorial text-3xl font-semibold text-[#7a334b] mb-2 leading-snug">
+        Mă mai iubești?
+      </h3>
+      <p class="font-editorial text-sm text-[#3b2a30] mb-6">
+        Răspunsul tău rămâne între noi.
+      </p>
+      <div class="flex flex-wrap gap-2.5 justify-center">
+        <button
+          id="rq-yes-btn"
+          class="btn-primary px-6 py-2.5 text-xs sm:text-sm"
+        >
+          Bineînțeles ♡
+        </button>
+        <button
+          id="rq-next-btn"
+          class="btn-secondary px-5 py-2.5 text-xs sm:text-sm"
+        >
+          Următoarea surpriză
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NAVIGARE, BARĂ DE PROGRES ȘI ÎNTREBĂRI SURPRIZĂ RARE
+    // =========================================================================
+    const stageProgressMap = {
+      0: 0,
+      1: 12,
+      2: 28,
+      3: 48,
+      4: 68,
+      5: 86,
+      6: 100
+    };
+
+    const surpriseQuestions = [
+      "Mă mai iubești?",
+      "Mă mai suporți?",
+      "Mai ții la mine?",
+      "Vrei să mai adunăm amintiri împreună?",
+      "Zâmbești măcar un pic acum?",
+      "Rămâi mereu lângă mine?"
+    ];
+    let questionIndex = 0;
+    const shownQuestionsAtStages = new Set();
+
+    function updateProgress(percent) {
+      const fillEl = document.getElementById('progress-fill');
+      const textEl = document.getElementById('progress-text');
+      const heartSvg = document.getElementById('progress-heart-svg');
+
+      if (fillEl) fillEl.style.width = `${percent}%`;
+      if (textEl) textEl.textContent = `${percent}%`;
+
+      if (heartSvg && percent >= 100) {
+        heartSvg.setAttribute('fill', '#c65375');
+        heartSvg.style.color = '#c65375';
+      }
+    }
+
+    function maybeShowSurpriseQuestion(stageNum) {
+      if ((stageNum === 3 || stageNum === 5) && !shownQuestionsAtStages.has(stageNum)) {
+        shownQuestionsAtStages.add(stageNum);
+        const modal = document.getElementById('random-question-modal');
+        const qText = document.getElementById('random-question-text');
+        qText.textContent = surpriseQuestions[questionIndex % surpriseQuestions.length];
+        questionIndex++;
+        modal.classList.remove('hidden');
+      }
+    }
+
+    window.goToStage = function(stageNum) {
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`stage-${stageNum}`);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const footer = document.getElementById('bottom-progress-bar');
+      if (stageNum >= 1) {
+        footer.classList.remove('hidden');
+      }
+
+      const pct = stageProgressMap[stageNum] ?? 0;
+      updateProgress(pct);
+
+      if (stageNum === 5) {
+        generateQRCode();
+      }
+
+      setTimeout(() => maybeShowSurpriseQuestion(stageNum), 350);
+    };
+
+    document.getElementById('rq-yes-btn').addEventListener('click', () => {
+      document.getElementById('random-question-modal').classList.add('hidden');
+    });
+
+    document.getElementById('rq-next-btn').addEventListener('click', () => {
+      const qText = document.getElementById('random-question-text');
+      qText.textContent = surpriseQuestions[questionIndex % surpriseQuestions.length];
+      questionIndex++;
+    });
+
+    document.getElementById('finish-adventure-btn').addEventListener('click', () => {
+      updateProgress(100);
+      const btn = document.getElementById('finish-adventure-btn');
+      btn.textContent = 'Aventură completă • Te iubesc ♡';
+    });
+
+    // =========================================================================
+    // 2. VALIDARE PAROLĂ SECRETĂ ("Te iubesc !")
+    // =========================================================================
+    const secretInput = document.getElementById('secret-code-input');
+    const secretHintBox = document.getElementById('secret-hint-box');
+    const unlockBtn = document.getElementById('unlock-btn');
+
+    function showSecretHint(msg) {
+      secretHintBox.textContent = msg;
+      secretHintBox.classList.remove('hidden');
+    }
+
+    function validateSecretPassword() {
+      const rawVal = secretInput.value;
+      const trimmedStart = rawVal.replace(/^\s+/, '');
+
+      if (!rawVal || rawVal.trim().length === 0) {
+        showSecretHint('Scrie parola secretă. Indiciu: două cuvinte, o literă mare, un spațiu și un semn de punctuație.');
+        return;
+      }
+
+      if (trimmedStart.startsWith('t')) {
+        showSecretHint('Atenție! Trebuie să înceapă cu literă mare (T mare).');
+        return;
+      }
+
+      if (!rawVal.includes('!')) {
+        showSecretHint('Mai lipsește ceva la final — trebuie un semn de punctuație (!).');
+        return;
+      }
+
+      if (rawVal.includes('!') && !rawVal.includes(' !')) {
+        showSecretHint('Aproape! Trebuie să pui un spațiu între „iubesc” și „!”.');
+        return;
+      }
+
+      if (rawVal === 'Te iubesc !') {
+        secretHintBox.classList.add('hidden');
+        goToStage(1);
+        return;
+      }
+
+      showSecretHint('Nu este chiar asta. Indiciu: două cuvinte, o literă mare, un spațiu și un semn de punctuație.');
+    }
+
+    unlockBtn.addEventListener('click', validateSecretPassword);
+    secretInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        validateSecretPassword();
+      }
+    });
+
+    // =========================================================================
+    // 3. INTERACȚIUNE PLIC & ȘTAMPILĂ DIN CEARĂ (DRAG + CLICK/TAP)
+    // =========================================================================
+    const stampEl = document.getElementById('draggable-stamp');
+    const targetZone = document.getElementById('seal-target-zone');
+    const waxSealEl = document.getElementById('wax-seal-applied');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const letterCard = document.getElementById('envelope-letter-card');
+    const applyStampBtn = document.getElementById('apply-stamp-btn');
+
+    let isEnvelopeStamped = false;
+    let isDraggingStamp = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function completeEnvelopeStamp() {
+      if (isEnvelopeStamped) return;
+      isEnvelopeStamped = true;
+
+      targetZone.classList.add('hidden');
+      waxSealEl.classList.add('stamped');
+      document.getElementById('stamp-dock').classList.add('opacity-40', 'pointer-events-none');
+      document.getElementById('stamp-quick-btn-wrap').classList.add('hidden');
+      document.getElementById('envelope-instruction').textContent = 'Sigiliul a fost aplicat. Plicul se deschide...';
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('opened');
+        setTimeout(() => {
+          letterCard.classList.remove('hidden');
+          updateProgress(36);
+        }, 450);
+      }, 450);
+    }
+
+    applyStampBtn.addEventListener('click', completeEnvelopeStamp);
+
+    function startStampDrag(clientX, clientY) {
+      if (isEnvelopeStamped) return;
+      isDraggingStamp = true;
+      dragStartX = clientX;
+      dragStartY = clientY;
+      stampEl.style.transition = 'none';
+    }
+
+    function moveStampDrag(clientX, clientY) {
+      if (!isDraggingStamp || isEnvelopeStamped) return;
+      const dx = clientX - dragStartX;
+      const dy = clientY - dragStartY;
+      stampEl.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+
+      const stampRect = stampEl.getBoundingClientRect();
+      const targetRect = targetZone.getBoundingClientRect();
+      const overlap = !(
+        stampRect.right < targetRect.left ||
+        stampRect.left > targetRect.right ||
+        stampRect.bottom < targetRect.top ||
+        stampRect.top > targetRect.bottom
+      );
+
+      if (overlap) {
+        targetZone.classList.add('highlight');
+      } else {
+        targetZone.classList.remove('highlight');
+      }
+    }
+
+    function endStampDrag() {
+      if (!isDraggingStamp) return;
+      isDraggingStamp = false;
+
+      const stampRect = stampEl.getBoundingClientRect();
+      const targetRect = targetZone.getBoundingClientRect();
+      const overlap = !(
+        stampRect.right < targetRect.left ||
+        stampRect.left > targetRect.right ||
+        stampRect.bottom < targetRect.top ||
+        stampRect.top > targetRect.bottom
+      );
+
+      targetZone.classList.remove('highlight');
+
+      if (overlap) {
+        stampEl.style.transform = '';
+        completeEnvelopeStamp();
+      } else {
+        stampEl.style.transition = 'transform 0.25s ease';
+        stampEl.style.transform = 'translate(0px, 0px)';
+      }
+    }
+
+    stampEl.addEventListener('mousedown', (e) => startStampDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => moveStampDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endStampDrag);
+
+    stampEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        startStampDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (isDraggingStamp && e.touches.length > 0) {
+        moveStampDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', endStampDrag);
+
+    // =========================================================================
+    // 5. ETAPA 3: REBUS CU CELE 6 EXPRESII CERUTE
+    // =========================================================================
+    const rebusRows = [
+      "M Y E V E R Y T H I N G",
+      "K L P O R Z S A Z X C V",
+      "T E I U B E S C M Q W E",
+      "D F G H J K L P O W Q N",
+      "A S R E G I N A M E A X",
+      "Q W E R T Y U I O P A S",
+      "Z X I U B I T A M E A F",
+      "Z X C V B N M Q W E R T",
+      "P O I S E F A M E A J H",
+      "M N B V C X Z A S D F G",
+      "Q W S W E E T Y K L Y U",
+      "L K J H G F D S A P O I"
+    ];
+
+    const hiddenWordsConfig = [
+      { key: "TEIUBESC", display: "te iubesc", found: false, coords: [[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7]] },
+      { key: "SEFAMEA", display: "sefa mea", found: false, coords: [[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9]] },
+      { key: "REGINAMEA", display: "regina mea", found: false, coords: [[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10]] },
+      { key: "IUBITAMEA", display: "iubita mea", subtext: "(cat mai curand sper)", found: false, coords: [[6,2],[6,3],[6,4],[6,5],[6,6],[6,7],[6,8],[6,9],[6,10]] },
+      { key: "SWEETY", display: "sweety", found: false, coords: [[10,2],[10,3],[10,4],[10,5],[10,6],[10,7]] },
+      { key: "MYEVERYTHING", display: "my everything", found: false, coords: [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11]] }
+    ];
+
+    function initWordSearch() {
+      const gridEl = document.getElementById('word-search-grid');
+      gridEl.innerHTML = '';
+
+      rebusRows.forEach((rowStr, rIdx) => {
+        rowStr.split(' ').forEach((char, cIdx) => {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+          cell.id = `cell-${rIdx}-${cIdx}`;
+          cell.textContent = char;
+          gridEl.appendChild(cell);
+        });
+      });
+
+      renderWordBadges();
+    }
+
+    function renderWordBadges() {
+      const badgesContainer = document.getElementById('words-badges');
+      badgesContainer.innerHTML = '';
+      let foundCount = 0;
+
+      hiddenWordsConfig.forEach(item => {
+        if (item.found) foundCount++;
+        const badge = document.createElement('div');
+        const subtextHtml = item.subtext
+          ? `<span class="block text-[10px] leading-tight mt-0.5 opacity-80">${item.subtext}</span>`
+          : '';
+
+        if (item.found) {
+          badge.className = 'px-3 py-1.5 rounded-2xl bg-[#f8e7ed] text-[#7a334b] border border-[#e6c4d0] text-xs font-medium text-center flex flex-col items-center justify-center';
+          badge.innerHTML = `<span>✓ ${item.display}</span>${subtextHtml}`;
+        } else {
+          const hint = item.display[0] + ' ' + '_ '.repeat(item.display.replace(/\s/g, '').length - 1).trim();
+          badge.className = 'px-3 py-1.5 rounded-2xl bg-[#fdf8fa] text-[#9b888f] border border-[#f0dce3] text-xs text-center flex flex-col items-center justify-center';
+          badge.innerHTML = `<span>${hint}</span>${subtextHtml}`;
+        }
+        badgesContainer.appendChild(badge);
+      });
+
+      document.getElementById('words-counter').textContent = `${foundCount} / 6`;
+
+      if (foundCount === hiddenWordsConfig.length) {
+        document.getElementById('rebus-input-area').classList.add('hidden');
+        document.getElementById('rebus-next-btn').classList.remove('hidden');
+        updateProgress(64);
+      }
+    }
+
+    function checkRebusWord() {
+      const inputEl = document.getElementById('rebus-guess-input');
+      const feedbackEl = document.getElementById('rebus-feedback');
+      const normalized = inputEl.value.toUpperCase().replace(/\s+/g, '');
+
+      if (!normalized) {
+        feedbackEl.textContent = "Scrie un cuvânt găsit în tabel.";
+        return;
+      }
+
+      const match = hiddenWordsConfig.find(w => w.key === normalized);
+
+      if (!match) {
+        feedbackEl.textContent = "Acest cuvânt nu este pe listă. Mai privește o dată printre litere.";
+        return;
+      }
+
+      if (match.found) {
+        feedbackEl.textContent = "Ai descoperit deja acest cuvânt.";
+        inputEl.value = '';
+        return;
+      }
+
+      match.found = true;
+      match.coords.forEach(([r, c]) => {
+        const cell = document.getElementById(`cell-${r}-${c}`);
+        if (cell) cell.classList.add('found');
+      });
+
+      inputEl.value = '';
+      feedbackEl.textContent = `Corect: „${match.display}” ♡`;
+      renderWordBadges();
+    }
+
+    document.getElementById('rebus-check-btn').addEventListener('click', checkRebusWord);
+    document.getElementById('rebus-guess-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkRebusWord();
+    });
+
+    initWordSearch();
+
+    // =========================================================================
+    // 6. ETAPA 4: PAHARE ROZ PASTELAT & HELLO KITTY (CU PUPIC & TRANDAFIR)
+    // =========================================================================
+    const NUM_CUPS = 5;
+    const slotPositions = [2.5, 22, 41.5, 61, 80.5];
+    let kittyCupId = 2;
+    let cupSlotsOrder = [0, 1, 2, 3, 4];
+    let cupGameState = 'idle';
+
+    function getHelloKittySVG() {
+      return `
+        <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
+          <!-- Corp -->
+          <path d="M44 92 C38 118, 42 132, 70 132 C98 132, 102 118, 96 92 Z" fill="#e87a98" stroke="#3b2a30" stroke-width="2.2"/>
+          <!-- Mânuța stângă -->
+          <ellipse cx="38" cy="105" rx="8.5" ry="6.5" fill="#ffffff" stroke="#3b2a30" stroke-width="2.2"/>
+          <!-- Mânuța dreaptă întinsă -->
+          <ellipse cx="104" cy="102" rx="9.5" ry="6.5" fill="#ffffff" stroke="#3b2a30" stroke-width="2.2"/>
+
+          <!-- Trandafir roșu scos de la spate -->
+          <g id="kitty-rose-gift" class="rose-gift-reveal opacity-0">
+            <path d="M104 104 Q116 86 124 68" stroke="#3d6b52" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="115" cy="90" rx="5.5" ry="2.8" transform="rotate(-25 115 90)" fill="#4d8064"/>
+            <circle cx="125" cy="64" r="9.5" fill="#c65375" stroke="#7a334b" stroke-width="1.5"/>
+            <path d="M120 64 Q125 58 130 64 Q125 70 120 64" fill="#e0678b"/>
+            <circle cx="125" cy="64" r="3" fill="#7a334b"/>
+          </g>
+
+          <!-- Urechile -->
+          <path d="M35 50 L30 22 L54 36 Z" fill="#ffffff" stroke="#3b2a30" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M105 50 L110 22 L86 36 Z" fill="#ffffff" stroke="#3b2a30" stroke-width="2.4" stroke-linejoin="round"/>
+
+          <!-- Capul -->
+          <ellipse cx="70" cy="64" rx="42" ry="32" fill="#ffffff" stroke="#3b2a30" stroke-width="2.4"/>
+
+          <!-- Fundița roz Hello Kitty -->
+          <g transform="translate(94, 34) rotate(22)">
+            <ellipse cx="-9.5" cy="0" rx="8.5" ry="6.5" fill="#c65375" stroke="#3b2a30" stroke-width="2"/>
+            <ellipse cx="9.5" cy="0" rx="8.5" ry="6.5" fill="#c65375" stroke="#3b2a30" stroke-width="2"/>
+            <circle cx="0" cy="0" r="4.5" fill="#c65375" stroke="#3b2a30" stroke-width="2"/>
+          </g>
+
+          <!-- Ochii -->
+          <ellipse cx="52" cy="65" rx="3.2" ry="4.5" fill="#3b2a30"/>
+          <ellipse cx="88" cy="65" rx="3.2" ry="4.5" fill="#3b2a30"/>
+
+          <!-- Nasul -->
+          <ellipse cx="70" cy="72" rx="4.2" ry="3" fill="#f2c96b" stroke="#3b2a30" stroke-width="1.6"/>
+
+          <!-- Mustățile -->
+          <line x1="22" y1="60" x2="35" y2="62" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="68" x2="34" y2="68" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+          <line x1="23" y1="76" x2="36" y2="74" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+
+          <line x1="118" y1="60" x2="105" y2="62" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+          <line x1="120" y1="68" x2="106" y2="68" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+          <line x1="117" y1="76" x2="104" y2="74" stroke="#3b2a30" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function initCupsGame() {
+      const arena = document.getElementById('cups-arena');
+      arena.innerHTML = '';
+
+      for (let i = 0; i < NUM_CUPS; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'cup-slot';
+        slot.id = `cup-wrapper-${i}`;
+        slot.style.left = slotPositions[i] + '%';
+
+        if (i === kittyCupId) {
+          const kittyDiv = document.createElement('div');
+          kittyDiv.className = 'hello-kitty-container revealed';
+          kittyDiv.id = 'hello-kitty-char';
+          kittyDiv.innerHTML = `
+            <div id="kitty-speech" class="kitty-speech-bubble hidden">Dă să te pup!</div>
+            ${getHelloKittySVG()}
+          `;
+          slot.appendChild(kittyDiv);
+        }
+
+        const cup = document.createElement('div');
+        cup.className = 'pastel-cup lifted';
+        cup.id = `pastel-cup-${i}`;
+        cup.innerHTML = `
+          <span class="cup-q-mark">?</span>
+          <span class="cup-label-text">Pahar ${i + 1}</span>
+        `;
+        cup.addEventListener('click', () => onCupClick(i));
+
+        slot.appendChild(cup);
+        arena.appendChild(slot);
+      }
+    }
+
+    function shuffleCupsSequence() {
+      if (cupGameState === 'shuffling' || cupGameState === 'won') return;
+      cupGameState = 'shuffling';
+
+      const shuffleBtn = document.getElementById('shuffle-cups-btn');
+      const statusText = document.getElementById('kitty-status-text');
+      const kittyChar = document.getElementById('hello-kitty-char');
+      shuffleBtn.disabled = true;
+      shuffleBtn.classList.add('opacity-50');
+      statusText.textContent = "Se amestecă paharele...";
+
+      // Ascundem complet pisicuța înainte să coboare paharele
+      if (kittyChar) {
+        kittyChar.classList.remove('revealed');
+      }
+
+      for (let i = 0; i < NUM_CUPS; i++) {
+        document.getElementById(`pastel-cup-${i}`).classList.remove('lifted');
+      }
+
+      let swaps = 0;
+      const totalSwaps = 7;
+
+      const interval = setInterval(() => {
+        const a = Math.floor(Math.random() * NUM_CUPS);
+        let b = Math.floor(Math.random() * NUM_CUPS);
+        while (b === a) b = Math.floor(Math.random() * NUM_CUPS);
+
+        const tempSlot = cupSlotsOrder[a];
+        cupSlotsOrder[a] = cupSlotsOrder[b];
+        cupSlotsOrder[b] = tempSlot;
+
+        document.getElementById(`cup-wrapper-${a}`).style.left = slotPositions[cupSlotsOrder[a]] + '%';
+        document.getElementById(`cup-wrapper-${b}`).style.left = slotPositions[cupSlotsOrder[b]] + '%';
+
+        swaps++;
+        if (swaps >= totalSwaps) {
+          clearInterval(interval);
+          setTimeout(() => {
+            cupGameState = 'guessing';
+            statusText.textContent = "Apasă pe paharul sub care crezi că este pisicuța.";
+          }, 450);
+        }
+      }, 480);
+    }
+
+    function onCupClick(cupIndex) {
+      if (cupGameState !== 'guessing') return;
+
+      const clickedCup = document.getElementById(`pastel-cup-${cupIndex}`);
+      const statusText = document.getElementById('kitty-status-text');
+      const shuffleBtn = document.getElementById('shuffle-cups-btn');
+      const kittyChar = document.getElementById('hello-kitty-char');
+
+      clickedCup.classList.add('lifted');
+
+      if (cupIndex === kittyCupId) {
+        cupGameState = 'won';
+        statusText.textContent = "Ai găsit-o pe Hello Kitty!";
+        shuffleBtn.classList.add('hidden');
+
+        if (kittyChar) {
+          kittyChar.classList.add('revealed');
+        }
+
+        const speech = document.getElementById('kitty-speech');
+        const roseGift = document.getElementById('kitty-rose-gift');
+        speech.classList.remove('hidden');
+        roseGift.classList.add('shown');
+
+        updateProgress(80);
+        document.getElementById('kitty-next-btn').classList.remove('hidden');
+      } else {
+        cupGameState = 'idle';
+        statusText.textContent = "Paharul acesta este gol. Uite unde se ascundea — mai poți încerca o dată.";
+        shuffleBtn.disabled = false;
+        shuffleBtn.classList.remove('opacity-50');
+        shuffleBtn.textContent = "Amestecă din nou";
+
+        setTimeout(() => {
+          document.getElementById(`pastel-cup-${kittyCupId}`).classList.add('lifted');
+          if (kittyChar) {
+            kittyChar.classList.add('revealed');
+          }
+        }, 450);
+      }
+    }
+
+    document.getElementById('shuffle-cups-btn').addEventListener('click', shuffleCupsSequence);
+    initCupsGame();
+
+    // =========================================================================
+    // 7. ETAPA 5: COD QR YOUTUBE
+    // =========================================================================
+    let qrGenerated = false;
+    function generateQRCode() {
+      if (qrGenerated) return;
+      const qrContainer = document.getElementById('qrcode-container');
+      qrContainer.innerHTML = '';
+      const targetUrl = "https://youtu.be/bAOUrsUaU9o?si=MQLf0mrykMJj5-jM";
+
+      try {
+        new QRCode(qrContainer, {
+          text: targetUrl,
+          width: 176,
+          height: 176,
+          colorDark: "#7a334b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrGenerated = true;
+      } catch (err) {
+        qrContainer.innerHTML = `<a href="${targetUrl}" target="_blank" class="text-[#7a334b] underline text-sm">Deschide melodia</a>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. ETAPA 6: GALERIE FOTO PERSONALIZABILĂ (UPLOAD + LOCALSTORAGE)
+    // =========================================================================
+    const defaultCaptions = [
+      "Noi doi",
+      "Un moment liniștit",
+      "Împreună",
+      "Amintiri"
+    ];
+
+    let savedPhotos = JSON.parse(localStorage.getItem('lavinia_minimal_photos') || '["","","",""]');
+
+    function compressImageToDataURL(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_SIZE = 700;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height && width > MAX_SIZE) {
+            height *= MAX_SIZE / width;
+            width = MAX_SIZE;
+          } else if (height > MAX_SIZE) {
+            width *= MAX_SIZE / height;
+            height = MAX_SIZE;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotoGallery() {
+      const grid = document.getElementById('photo-gallery-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < 4; i++) {
+        const card = document.createElement('div');
+        card.className = 'photo-frame flex flex-col';
+
+        const hasPhoto = savedPhotos[i] && savedPhotos[i].length > 10;
+
+        card.innerHTML = `
+          <label class="relative block w-full aspect-square rounded-xl overflow-hidden bg-[#fdf8fa] border border-dashed border-[#e3b8c6] cursor-pointer">
+            ${
+              hasPhoto
+                ? `<img src="${savedPhotos[i]}" alt="Poza ${i + 1}" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-2 text-center text-[#9b888f]">
+                     <span class="text-base mb-1 text-[#c65375]">+</span>
+                     <span class="text-[11px] leading-tight">Adaugă poză</span>
+                   </div>`
+            }
+            <input type="file" accept="image/*" class="hidden" onchange="handleSinglePhotoUpload(event, ${i})" />
+          </label>
+          <p class="font-editorial italic text-sm text-center text-[#7a334b] mt-2">
+            ${defaultCaptions[i]}
+          </p>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    window.handleSinglePhotoUpload = function(event, slotIndex) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageToDataURL(file, (dataUrl) => {
+        savedPhotos[slotIndex] = dataUrl;
+        try {
+          localStorage.setItem('lavinia_minimal_photos', JSON.stringify(savedPhotos));
+        } catch (e) {}
+        renderPhotoGallery();
+      });
+    };
+
+    document.getElementById('bulk-photo-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files).slice(0, 4);
+      files.forEach((file, idx) => {
+        compressImageToDataURL(file, (dataUrl) => {
+          savedPhotos[idx] = dataUrl;
+          try {
+            localStorage.setItem('lavinia_minimal_photos', JSON.stringify(savedPhotos));
+          } catch (err) {}
+          renderPhotoGallery();
+        });
+      });
+    });
+
+    renderPhotoGallery();
+  </script>
+</body>
+</html>
